@@ -234,7 +234,7 @@ export default function EditorialTypoView({
       className={`relative w-full bg-[#FAF7F0] text-[#1F1F1D] selection:bg-[#1F1F1D] selection:text-[#FAF7F0] ${
         !isOpened
           ? forceMobileLayout
-            ? "h-[600px] overflow-hidden"
+            ? "h-full overflow-hidden"
             : "h-screen overflow-hidden"
           : "min-h-screen"
       }`}

@@ -317,7 +317,7 @@ export default function Royal3DMotionView({
       className={`relative w-full bg-[#FAF7F0] text-[#1F1F1D] selection:bg-[#C29542] selection:text-white ${
         !isOpened
           ? forceMobileLayout
-            ? "h-[600px] overflow-hidden"
+            ? "h-full overflow-hidden"
             : "h-screen overflow-hidden"
           : "min-h-screen"
       }`}

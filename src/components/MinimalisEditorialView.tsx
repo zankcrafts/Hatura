@@ -175,7 +175,7 @@ export default function MinimalisEditorialView({
       className={`relative w-full bg-[#F7F4EF] text-[#1E1C1A] selection:bg-[#2C2925] selection:text-[#F7F4EF] ${
         !isOpened
           ? forceMobileLayout
-            ? "h-[600px] overflow-hidden"
+            ? "h-full overflow-hidden"
             : "h-screen overflow-hidden"
           : "min-h-screen"
       }`}

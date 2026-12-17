@@ -436,7 +436,11 @@ export default function InvitationRenderer({
     <div
       ref={scrollContainerRef}
       className={`relative w-full overflow-x-hidden ${palette.pageBg} ${
-        forceMobileLayout ? "min-h-full" : "min-h-screen"
+        forceMobileLayout
+          ? !isOpened
+            ? "h-full overflow-hidden"
+            : "min-h-full"
+          : "min-h-screen"
       }`}
     >
       {/* Toast Notifikasi Salin Rekening / RSVP */}
