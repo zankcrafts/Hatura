@@ -197,6 +197,7 @@ function EditorDashboardContent() {
   const searchParams = useSearchParams();
   const themeQuery = searchParams.get("theme") as ThemeType | null;
   const slugQuery = searchParams.get("slug");
+  const editQuery = searchParams.get("edit");
 
   const [savedList, setSavedList] =
     useState<InvitationData[]>(DEMO_INVITATIONS);
@@ -278,14 +279,18 @@ function EditorDashboardContent() {
         return;
       }
 
-      // Jika masuk dengan ?slug=...
-      if (slugQuery) {
-        const clean = sanitizeSlug(slugQuery);
-        const existing = all.find((i) => i.slug === clean);
+      // Jika masuk lewat ?edit=[slug] (revisi / order terima beres dari admin) atau ?slug=[slug]
+      const targetSlugParam = editQuery || slugQuery;
+      if (targetSlugParam) {
+        const clean = sanitizeSlug(targetSlugParam);
+        const existing =
+          all.find((i) => i.slug === clean) ||
+          (clean ? await invitationService.getInvitationBySlug(clean) : null);
         if (existing) {
           setFormData(existing);
           setActiveSavedSlug(existing.slug);
           setIsNewDraft(false);
+          setIsDirty(false);
           return;
         } else if (clean) {
           const blank = createBlankInvitation("minimalis");
@@ -308,7 +313,7 @@ function EditorDashboardContent() {
     return () => {
       mounted = false;
     };
-  }, [themeQuery, slugQuery]);
+  }, [themeQuery, slugQuery, editQuery]);
 
   // Sinkronkan mode musik kustom dan daftar tamu WA saat berpindah undangan
   useEffect(() => {
@@ -703,7 +708,7 @@ function EditorDashboardContent() {
               ) : (
                 <Save className="w-4 h-4 text-[#C29542]" />
               )}
-              <span>Simpan &amp; Buat Link</span>
+              <span>{isNewDraft ? "Simpan & Buat Link" : "Simpan Perubahan"}</span>
             </button>
 
             <button
@@ -715,16 +720,18 @@ function EditorDashboardContent() {
               <ExternalLink className="w-3.5 h-3.5 text-[#C29542]" />
             </button>
 
-            <button
-              type="button"
-              onClick={handleOpenActivateModal}
-              className="px-4 py-2 rounded-xl bg-[#C29542] hover:bg-[#A87E32] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shadow-sm transition"
-              title="Aktifkan Undangan (Rp 50.000 All-In)"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span className="hidden xl:inline">Aktifkan Sekarang</span>
-              <span className="xl:hidden">Aktifkan</span>
-            </button>
+            {formData.isPublished !== true && (
+              <button
+                type="button"
+                onClick={handleOpenActivateModal}
+                className="px-4 py-2 rounded-xl bg-[#C29542] hover:bg-[#A87E32] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shadow-sm transition"
+                title="Aktifkan Undangan (Paket All-In)"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span className="hidden xl:inline">Aktifkan Undangan</span>
+                <span className="xl:hidden">Aktifkan</span>
+              </button>
+            )}
           </div>
         </div>
       </header>
