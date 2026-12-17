@@ -194,28 +194,24 @@ const ALL_IN_FEATURES = [
 
 const FAQ_ITEMS = [
   {
-    q: `Berapa lama masa aktif undangan digital di ${BRAND.name}?`,
-    a: `Dengan Paket All-In Rp 50.000, undangan digital Anda aktif selama 1 tahun penuh dan sudah mencakup seluruh tema serta fitur tanpa biaya tambahan.`,
+    q: "Berapa harga pembuatan undangan di Hatura?",
+    a: "Cukup Rp 50.000 All-In per undangan. Semua tema dan seluruh fitur (custom nama tamu unlimited, amplop digital, RSVP, galeri, musik, hingga Google Maps) sudah langsung terbuka tanpa biaya tambahan.",
   },
   {
-    q: "Apakah data acara atau foto bisa direvisi setelah undangan disebar?",
-    a: "Bisa kapan saja! Melalui halaman Dashboard Live Editor, Anda dapat mengubah jam acara, titik lokasi Google Maps, foto galeri, hingga nomor rekening secara real-time tanpa mengubah link undangan yang sudah terlanjur disebar.",
+    q: "Berapa lama masa aktif undangannya?",
+    a: "Undangan aktif hingga acara selesai dan tetap bisa diakses sebagai kenangan digital (minimal 6 bulan setelah tanggal acara).",
   },
   {
-    q: "Apakah bisa membuat undangan syar'i tanpa menampilkan foto wajah?",
-    a: "Sangat bisa. Kami menyediakan opsi tema Tanpa Foto yang otomatis menampilkan kaligrafi Bismillah serta monogram inisial elegan, dan otomatis menyembunyikan seksi galeri apabila dikosongkan.",
+    q: "Apakah bisa revisi data setelah undangan aktif?",
+    a: "Bisa dan gratis. Jika ada perubahan jadwal, lokasi, atau foto, cukup hubungi admin via WhatsApp untuk dibantu perbarui.",
   },
   {
-    q: "Berapa batas maksimal nama tamu yang bisa dibuat di Generator WhatsApp?",
-    a: "Tidak ada batasan kuota (Unlimited). Anda bebas menambahkan ratusan hingga ribuan nama tamu sekaligus, lengkap dengan penanda centang agar tidak ada tamu yang terlewat saat pengiriman.",
+    q: "Kalau saya sibuk dan tidak sempat mengisi form sendiri, apakah bisa terima beres?",
+    a: "Tentu bisa. Kirim saja data acara dan foto melalui WhatsApp admin, nanti tim Hatura yang bantu inputkan sampai siap sebar.",
   },
   {
-    q: "Apakah tersedia fitur Amplop Digital sekaligus alamat Kirim Kado Fisik?",
-    a: "Ya! Tamu dapat menyalin nomor rekening Bank/E-Wallet dengan sekali klik, dan Anda juga bisa mengaktifkan kartu Kirim Kado Fisik berisi nama penerima, nomor HP, serta tombol Salin Alamat lengkap.",
-  },
-  {
-    q: "Apakah tamu perlu menginstal aplikasi untuk membuka undangan?",
-    a: "Tidak perlu. Undangan berbasis web modern yang ringan dan langsung terbuka mulus di semua browser HP Android, iPhone, tablet, maupun laptop.",
+    q: "Bagaimana cara pembayarannya?",
+    a: "Anda bisa mencoba membuat undangan dan melihat hasilnya terlebih dahulu dalam Mode Preview. Jika sudah cocok, lakukan pembayaran Rp 50.000 via QRIS atau transfer bank/e-wallet, lalu kirim bukti bayar ke WhatsApp agar undangan langsung diaktifkan.",
   },
 ];
 
@@ -236,38 +232,35 @@ export default function HighConversionLandingPage() {
   }, [selectedPhotoStyle]);
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-stone-800">
+    <div className="min-h-screen bg-[#FAF7F0] text-[#1F1F1D]">
       {/* =====================================================================
           1. STICKY NAVBAR RAPI (BRAND: HATURA)
       ===================================================================== */}
-      <header className="sticky top-0 z-40 backdrop-blur-md bg-[#FAF8F5]/90 border-b border-stone-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 shrink-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#243B31] text-[#EAD092] flex items-center justify-center shadow-sm">
-              <Heart className="w-4 h-4 fill-current" />
-            </div>
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-stone-900">
-                {BRAND.name}
-              </span>
-              <span className="hidden sm:inline-block text-[10px] uppercase tracking-[0.16em] px-2.5 py-0.5 rounded-full bg-emerald-900/10 text-emerald-900 font-semibold">
-                {BRAND.shortTagline}
-              </span>
-            </div>
+      <header className="sticky top-0 z-40 backdrop-blur-md bg-[#FAF7F0]/92 border-b border-[#E5DEC9]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+          <Link href="/" className="flex items-center shrink-0">
+            <img
+              src="/brand/logo-horizontal.png"
+              alt="Hatura — Undangan Digital"
+              className="h-9 sm:h-11 w-auto object-contain"
+            />
           </Link>
 
           {/* Menu Desktop */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
-            <a href="#fitur" className="hover:text-stone-950 transition">
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-stone-700">
+            <a href="#fitur" className="hover:text-[#1F1F1D] transition">
               Fitur
             </a>
-            <a href="#katalog" className="hover:text-stone-950 transition">
+            <a href="#katalog" className="hover:text-[#1F1F1D] transition">
               Katalog Tema
             </a>
-            <a href="#harga" className="hover:text-stone-950 transition">
+            <a href="#filosofi" className="hover:text-[#1F1F1D] transition">
+              Filosofi
+            </a>
+            <a href="#harga" className="hover:text-[#1F1F1D] transition">
               Harga
             </a>
-            <a href="#faq" className="hover:text-stone-950 transition">
+            <a href="#faq" className="hover:text-[#1F1F1D] transition">
               FAQ
             </a>
           </nav>
@@ -275,9 +268,9 @@ export default function HighConversionLandingPage() {
           <div className="flex items-center gap-1.5 sm:gap-2">
             <Link
               href="/editor"
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#243B31] text-white hover:bg-[#1A2C24] shadow-sm transition whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#1F1F1D] text-white hover:bg-[#343430] shadow-sm transition whitespace-nowrap"
             >
-              <Wand2 className="w-3.5 h-3.5 text-[#EAD092]" />
+              <Wand2 className="w-3.5 h-3.5 text-[#C29542]" />
               <span>Buat Undangan</span>
             </Link>
 
@@ -302,6 +295,7 @@ export default function HighConversionLandingPage() {
             {[
               { href: "#fitur", label: "Fitur Unggulan" },
               { href: "#katalog", label: "Katalog Tema" },
+              { href: "#filosofi", label: "Filosofi Hatura" },
               { href: "#harga", label: "Harga" },
               { href: "#faq", label: "FAQ" },
             ].map((item) => (
@@ -328,14 +322,14 @@ export default function HighConversionLandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Kiri: Headline, CTA, & Badge Kepercayaan */}
           <div className="lg:col-span-7 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-stone-200 shadow-sm text-xs font-semibold text-[#243B31] mb-6">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#C29542]/40 shadow-sm text-xs font-semibold text-[#1F1F1D] mb-6">
+              <Sparkles className="w-3.5 h-3.5 text-[#C29542]" />
               <span>{BRAND.shortTagline} • Undangan Pernikahan Digital</span>
             </div>
 
-            <h1 className="font-serif text-[34px] sm:text-5xl lg:text-[50px] xl:text-[56px] font-semibold text-stone-900 leading-[1.15] tracking-tight max-w-2xl mx-auto lg:mx-0">
+            <h1 className="font-serif text-[34px] sm:text-5xl lg:text-[50px] xl:text-[56px] font-semibold text-[#1F1F1D] leading-[1.15] tracking-tight max-w-2xl mx-auto lg:mx-0">
               Bikin Tamu Merasa Istimewa,{" "}
-              <span className="italic text-[#2B5943]">
+              <span className="italic text-[#C29542]">
                 Bahkan Sebelum Hari Bahagiamu Tiba.
               </span>
             </h1>
@@ -350,18 +344,18 @@ export default function HighConversionLandingPage() {
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
               <a
                 href="#katalog"
-                className="w-full sm:w-auto px-7 py-4 rounded-full bg-[#243B31] text-white font-semibold text-sm hover:bg-[#1A2C24] shadow-lg shadow-emerald-950/15 flex items-center justify-center gap-2 transition"
+                className="w-full sm:w-auto px-7 py-4 rounded-full bg-[#C29542] hover:bg-[#A87E32] text-white font-semibold text-sm shadow-lg shadow-[#C29542]/20 flex items-center justify-center gap-2 transition"
               >
-                <Palette className="w-4 h-4 text-[#EAD092]" />
+                <Palette className="w-4 h-4 text-white" />
                 <span>Lihat Katalog Tema</span>
               </a>
 
               <Link
                 href="/editor"
-                className="w-full sm:w-auto px-7 py-4 rounded-full bg-white text-stone-900 border border-stone-300 hover:border-stone-400 hover:bg-stone-50 font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition"
+                className="w-full sm:w-auto px-7 py-4 rounded-full bg-[#1F1F1D] text-white hover:bg-[#343430] font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition"
               >
                 <span>Coba Buat Undangan</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 text-[#C29542]" />
               </Link>
             </div>
 
@@ -740,14 +734,14 @@ export default function HighConversionLandingPage() {
       ===================================================================== */}
       <section
         id="harga"
-        className="py-20 bg-gradient-to-b from-[#FAF8F5] to-[#F1EDE4] border-t border-stone-200/80"
+        className="py-20 bg-gradient-to-b from-[#FAF7F0] to-[#F3EDE0] border-t border-[#E5DEC9]"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-900/10 text-emerald-900 text-xs font-semibold uppercase tracking-[0.2em] mb-3">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#C29542]/15 text-[#8F6B27] text-xs font-semibold uppercase tracking-[0.2em] mb-3">
               Satu Harga Transparan
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-stone-900">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1F1F1D]">
               Semua Fitur Terbuka Tanpa Biaya Tambahan
             </h2>
             <p className="mt-3 text-sm sm:text-base text-stone-600">
@@ -757,9 +751,9 @@ export default function HighConversionLandingPage() {
           </div>
 
           <div className="max-w-2xl mx-auto">
-            <div className="relative rounded-3xl p-7 sm:p-10 bg-[#1E352B] text-white shadow-2xl ring-2 ring-[#C9A24D]">
+            <div className="relative rounded-3xl p-7 sm:p-10 bg-[#1F1F1D] text-[#FAF7F0] shadow-2xl ring-2 ring-[#C29542]">
               {/* Badge Promo */}
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#C9A24D] to-[#E5C574] text-[#1D130B] text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow whitespace-nowrap">
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#C29542] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow whitespace-nowrap">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Promo Peluncuran • Semua Fitur Terbuka</span>
               </div>
@@ -768,20 +762,20 @@ export default function HighConversionLandingPage() {
                 <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">
                   Paket All-In — Satu Harga, Semua Fitur
                 </h3>
-                <p className="mt-1.5 text-xs sm:text-sm text-emerald-100/80">
+                <p className="mt-1.5 text-xs sm:text-sm text-stone-300">
                   Bebas pilih semua tema &amp; kustomisasi sepuasnya tanpa fitur
                   terkunci.
                 </p>
 
                 <div className="mt-6 flex flex-col items-center">
-                  <span className="text-xs sm:text-sm line-through text-emerald-200/60">
+                  <span className="text-xs sm:text-sm line-through text-stone-400">
                     Rp 100.000
                   </span>
                   <div className="flex items-baseline gap-2 mt-1">
-                    <span className="font-serif text-5xl sm:text-6xl font-bold text-[#EAD092]">
+                    <span className="font-serif text-5xl sm:text-6xl font-bold text-[#E6C580]">
                       Rp 50.000
                     </span>
-                    <span className="text-xs sm:text-sm text-emerald-100/80">
+                    <span className="text-xs sm:text-sm text-stone-300">
                       / undangan
                     </span>
                   </div>
@@ -791,10 +785,10 @@ export default function HighConversionLandingPage() {
               <ul className="mt-7 grid sm:grid-cols-2 gap-x-6 gap-y-3.5 text-xs sm:text-sm">
                 {ALL_IN_FEATURES.map((feat) => (
                   <li key={feat} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 w-4 h-4 rounded-full bg-[#EAD092] text-[#1E352B] flex items-center justify-center shrink-0">
+                    <span className="mt-0.5 w-4 h-4 rounded-full bg-[#C29542] text-white flex items-center justify-center shrink-0">
                       <Check className="w-2.5 h-2.5 stroke-[3]" />
                     </span>
-                    <span className="text-emerald-50 leading-relaxed">
+                    <span className="text-stone-200 leading-relaxed">
                       {feat}
                     </span>
                   </li>
@@ -804,9 +798,9 @@ export default function HighConversionLandingPage() {
               <div className="mt-8 pt-6 border-t border-white/15 grid sm:grid-cols-2 gap-3">
                 <Link
                   href="/editor"
-                  className="w-full py-3.5 px-5 rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition"
+                  className="w-full py-3.5 px-5 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition"
                 >
-                  <Wand2 className="w-4 h-4 text-[#EAD092]" />
+                  <Wand2 className="w-4 h-4 text-[#E6C580]" />
                   <span>Coba Buat Sendiri</span>
                 </Link>
 
@@ -816,7 +810,7 @@ export default function HighConversionLandingPage() {
                   )}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full py-3.5 px-5 rounded-xl bg-[#EAD092] hover:bg-[#F3DC9F] text-[#1A2D24] font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition"
+                  className="w-full py-3.5 px-5 rounded-xl bg-[#C29542] hover:bg-[#A87E32] text-white font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Pesan via WhatsApp</span>
@@ -828,15 +822,56 @@ export default function HighConversionLandingPage() {
       </section>
 
       {/* =====================================================================
+          6b. SECTION FILOSOFI HATURA
+      ===================================================================== */}
+      <section
+        id="filosofi"
+        className="py-20 bg-[#FAF7F0] border-t border-[#E5DEC9]"
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl bg-white border border-[#C29542]/35 shadow-sm p-7 sm:p-12 grid md:grid-cols-12 gap-8 items-center">
+            <div className="md:col-span-4 flex justify-center">
+              <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl bg-[#FAF7F0] border border-[#E5DEC9] p-5 flex items-center justify-center">
+                <img
+                  src="/brand/logo-utama.png"
+                  alt="Logo Resmi Hatura"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+            </div>
+
+            <div className="md:col-span-8 text-center md:text-left">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-[#C29542]/15 text-[#8F6B27] text-xs font-semibold uppercase tracking-[0.2em] mb-3">
+                Tentang &amp; Filosofi Hatura
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1F1F1D] leading-snug">
+                Menyampaikan Kabar Bahagia dengan Penuh Hormat
+              </h2>
+              <p className="mt-4 text-sm sm:text-base text-stone-600 leading-relaxed">
+                Berangkat dari kata &lsquo;hatur&rsquo; yang berarti
+                menyampaikan dengan penuh hormat, Hatura lahir dari satu
+                keyakinan sederhana: sebuah undangan bukan sekadar tautan berisi
+                tanggal dan lokasi. Ia adalah sapaan pertama, wujud adab,
+                sekaligus bentuk penghormatan tertinggi kepada setiap tamu yang
+                kita harapkan doa dan kehadirannya. Baik untuk pernikahan,
+                khitanan, aqiqah, maupun tasyakuran, kami menjaga kehangatan
+                tradisi menyapa tetap hidup dalam balutan digital yang modern.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
           7. SECTION FAQ (ACCORDION BUKA-TUTUP)
       ===================================================================== */}
-      <section id="faq" className="py-20 bg-white border-t border-stone-200/80">
+      <section id="faq" className="py-20 bg-white border-t border-[#E5DEC9]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-amber-900/10 text-amber-900 text-xs font-semibold uppercase tracking-[0.2em] mb-3">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#C29542]/15 text-[#8F6B27] text-xs font-semibold uppercase tracking-[0.2em] mb-3">
               Tanya Jawab
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-stone-900">
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1F1F1D]">
               Pertanyaan yang Sering Diajukan
             </h2>
           </div>
@@ -849,7 +884,7 @@ export default function HighConversionLandingPage() {
                   key={faq.q}
                   className={`rounded-2xl border transition ${
                     isOpen
-                      ? "border-[#243B31]/40 bg-[#FAF9F6] shadow-sm"
+                      ? "border-[#C29542]/60 bg-[#FAF7F0] shadow-sm"
                       : "border-stone-200 bg-white"
                   }`}
                 >
@@ -858,17 +893,17 @@ export default function HighConversionLandingPage() {
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                     className="w-full px-5 py-4 text-left flex items-center justify-between gap-4"
                   >
-                    <span className="text-sm sm:text-base font-semibold text-stone-900">
+                    <span className="text-sm sm:text-base font-semibold text-[#1F1F1D]">
                       {faq.q}
                     </span>
                     <ChevronDown
                       className={`w-4 h-4 text-stone-500 shrink-0 transition-transform duration-300 ${
-                        isOpen ? "rotate-180 text-[#243B31]" : ""
+                        isOpen ? "rotate-180 text-[#C29542]" : ""
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-4 text-xs sm:text-sm text-stone-600 leading-relaxed border-t border-stone-200/60 pt-3">
+                    <div className="px-5 pb-4 text-xs sm:text-sm text-stone-600 leading-relaxed border-t border-[#E5DEC9]/80 pt-3">
                       {faq.a}
                     </div>
                   )}
@@ -880,17 +915,23 @@ export default function HighConversionLandingPage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[#182620] text-stone-300 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="text-center md:text-left max-w-md">
-            <div className="flex items-center justify-center md:justify-start gap-2">
-              <Heart className="w-4 h-4 text-[#EAD092] fill-current" />
-              <span className="font-serif text-2xl font-bold text-white">
-                {BRAND.name}
-              </span>
+      <footer className="bg-[#1F1F1D] text-stone-300 py-14 border-t border-[#C29542]/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left max-w-xl">
+            <div className="w-24 h-24 rounded-2xl bg-[#FAF7F0] p-2.5 shrink-0 shadow-md">
+              <img
+                src="/brand/logo-utama.png"
+                alt="Logo Hatura"
+                className="w-full h-full object-contain"
+              />
             </div>
-            <p className="mt-1.5 text-xs text-stone-400 leading-relaxed">
-              {BRAND.tagline}
+            <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+              Hatura menghadirkan undangan digital yang tidak sekadar praktis
+              dibagikan, tetapi juga menjaga adab dan kehangatan dalam setiap
+              sapaan.{" "}
+              <span className="text-[#E6C580] font-medium">
+                Santun Menyapa, Mewah Dipandang.
+              </span>
             </p>
           </div>
 
@@ -906,7 +947,7 @@ export default function HighConversionLandingPage() {
             </Link>
             <Link
               href="/editor"
-              className="text-[#EAD092] hover:underline transition"
+              className="text-[#C29542] hover:text-[#E6C580] hover:underline transition"
             >
               Dashboard Live Editor
             </Link>

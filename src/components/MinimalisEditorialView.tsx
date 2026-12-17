@@ -1039,9 +1039,16 @@ export default function MinimalisEditorialView({
             {coupleShortTitle}
           </p>
           <div className="w-8 h-[1px] bg-[#D6CFC4] mx-auto my-5" />
-          <p className="text-[9px] uppercase tracking-[0.28em] text-[#8A8176]">
-            Hatura — Santun Menyapa, Mewah Dipandang
-          </p>
+          <div className="flex flex-col items-center justify-center gap-2.5 opacity-80">
+            <img
+              src="/brand/logo-seal.png"
+              alt="Hatura Seal"
+              className="w-10 h-10 object-contain rounded-full"
+            />
+            <p className="text-[9px] uppercase tracking-[0.26em] text-[#787066]">
+              Dibuat dengan Hatura
+            </p>
+          </div>
         </footer>
 
         {/* FLOATING MUSIK & NAVIGASI BAWAH GLASSMORPHISM HALUS */}

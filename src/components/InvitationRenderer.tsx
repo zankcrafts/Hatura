@@ -1574,9 +1574,18 @@ export default function InvitationRenderer({
               >
                 {coupleShortTitle}
               </p>
-              <p className={`mt-4 text-[10px] uppercase tracking-[0.25em] opacity-60 ${palette.mutedText}`}>
-                Powered by Hatura — Santun Menyapa, Mewah Dipandang
-              </p>
+              <div className="mt-6 flex flex-col items-center justify-center gap-2 opacity-80">
+                <img
+                  src="/brand/logo-seal.png"
+                  alt="Hatura Seal"
+                  className="w-10 h-10 object-contain rounded-full"
+                />
+                <p
+                  className={`text-[10px] uppercase tracking-[0.22em] ${palette.mutedText}`}
+                >
+                  Dibuat dengan Hatura
+                </p>
+              </div>
             </footer>
 
             {/* 9. FLOATING PLAY/PAUSE MUSIK & NAVIGASI BAWAH */}

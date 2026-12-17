@@ -36,6 +36,11 @@ export const metadata: Metadata = {
     template: `%s | ${BRAND.name}`,
   },
   description: BRAND.tagline,
+  icons: {
+    icon: "/brand/logo-monogram.png",
+    shortcut: "/brand/logo-monogram.png",
+    apple: "/brand/logo-monogram.png",
+  },
   openGraph: {
     type: "website",
     locale: "id_ID",
@@ -62,7 +67,7 @@ export default function RootLayout({
       lang="id"
       className={`${jakarta.variable} ${cormorant.variable} ${playfair.variable}`}
     >
-      <body className="font-sans min-h-screen selection:bg-emerald-800/15 selection:text-emerald-950">
+      <body className="font-sans min-h-screen bg-[#FAF7F0] text-[#1F1F1D] selection:bg-[#C29542]/20 selection:text-[#1F1F1D]">
         {children}
       </body>
     </html>

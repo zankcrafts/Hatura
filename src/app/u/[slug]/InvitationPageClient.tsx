@@ -7,7 +7,7 @@ import { InvitationData, invitationService } from "@/lib/invitationService";
 import { BRAND } from "@/lib/brand";
 import InvitationRenderer from "@/components/InvitationRenderer";
 import PaymentModal from "@/components/PaymentModal";
-import { ArrowLeft, Heart, Loader2, Sparkles, Wand2 } from "lucide-react";
+import { ArrowLeft, Heart, Loader2, Wand2 } from "lucide-react";
 
 function DynamicInvitationContent({ slug }: { slug: string }) {
   const searchParams = useSearchParams();
@@ -100,19 +100,24 @@ function DynamicInvitationContent({ slug }: { slug: string }) {
     <div className="relative min-h-screen">
       {/* Banner Sticky Mode Preview jika belum diaktifkan */}
       {isPreviewMode && (
-        <div className="sticky top-0 z-[65] bg-[#1E352B]/95 backdrop-blur-md text-white border-b border-[#C9A24D]/40 px-4 py-2.5 shadow-lg">
+        <div className="sticky top-0 z-[65] bg-[#1F1F1D]/95 backdrop-blur-md text-[#FAF7F0] border-b border-[#C29542]/45 px-4 py-2.5 shadow-lg">
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
-            <div className="flex items-center gap-2 text-xs leading-snug">
-              <Sparkles className="w-4 h-4 text-[#EAD092] shrink-0 hidden sm:inline" />
+            <div className="flex items-center gap-2.5 text-xs leading-snug">
+              <img
+                src="/brand/logo-seal.png"
+                alt="Hatura"
+                className="w-6 h-6 rounded-full bg-white p-0.5 object-contain shrink-0 hidden sm:block"
+              />
               <span>
-                <strong>Mode Preview</strong> — Aktifkan Undangan (Rp 50.000
-                All-In) untuk menghilangkan pesan ini dan mulai sebar ke tamu.
+                <strong className="text-[#E6C580]">Mode Preview</strong> — Aktifkan
+                Undangan (Rp 50.000 All-In) untuk menghilangkan pesan ini dan
+                mulai sebar ke tamu.
               </span>
             </div>
             <button
               type="button"
               onClick={() => setPaymentModalOpen(true)}
-              className="px-4 py-1.5 rounded-full bg-[#EAD092] hover:bg-[#F3DC9F] text-[#1A2D24] text-xs font-bold shadow transition shrink-0"
+              className="px-4 py-1.5 rounded-full bg-[#C29542] hover:bg-[#A87E32] text-white text-xs font-bold shadow transition shrink-0"
             >
               Aktifkan Sekarang
             </button>

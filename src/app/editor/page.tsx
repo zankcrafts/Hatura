@@ -214,6 +214,7 @@ function EditorDashboardContent() {
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
   const [isDirty, setIsDirty] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [notification, setNotification] = useState<{
     type: "success" | "error";
     text: string;
@@ -429,23 +430,25 @@ function EditorDashboardContent() {
     window.open(`/u/${targetSlug}`, "_blank", "noopener,noreferrer");
   };
 
-  // Upload foto helper (Supabase Storage bucket `invitation-media` atau Base64 fallback)
+  // Upload foto helper (kompres WebP <=1280px di browser -> upload ke `invitation-media`)
   const handleImageFileUpload = async (
     e: React.ChangeEvent<HTMLInputElement>,
     onUrlReady: (url: string) => void
   ) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    setUploadingPhoto(true);
     try {
       const uploadedUrl = await invitationService.uploadMedia(
         file,
         sanitizeSlug(formData.slug) || "uploads"
       );
       onUrlReady(uploadedUrl);
-      notify("Foto berhasil diunggah & dioptimalkan!");
+      notify("Foto berhasil dikompres & diunggah!");
     } catch {
       notify("Gagal memproses file foto.", "error");
     } finally {
+      setUploadingPhoto(false);
       e.target.value = "";
     }
   };
@@ -582,35 +585,45 @@ function EditorDashboardContent() {
   }, [editorRsvps]);
 
   return (
-    <div className="min-h-screen bg-[#F4F3EF] text-stone-800 flex flex-col">
+    <div className="min-h-screen bg-[#FAF7F0] text-[#1F1F1D] flex flex-col">
+      {/* Status Proses Kompresi & Upload Foto */}
+      {uploadingPhoto && (
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full shadow-xl bg-[#1F1F1D] text-[#FAF7F0] border border-[#C29542]/50 text-xs font-semibold flex items-center gap-2">
+          <Loader2 className="w-4 h-4 animate-spin text-[#C29542]" />
+          <span>Mengompres &amp; mengunggah foto...</span>
+        </div>
+      )}
+
       {/* Toast Notifikasi Editor */}
       {notification && (
         <div
           className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2 animate-fade-in-up ${
             notification.type === "error"
               ? "bg-rose-700 text-white"
-              : "bg-stone-900 text-white"
+              : "bg-[#1F1F1D] text-white"
           }`}
         >
-          <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+          <Check className="w-4 h-4 text-[#C29542] shrink-0" />
           <span>{notification.text}</span>
         </div>
       )}
 
       {/* TOP BAR CONTROL PANEL */}
-      <header className="sticky top-0 z-30 bg-white border-b border-stone-200 shadow-sm">
+      <header className="sticky top-0 z-30 bg-white border-b border-[#E5DEC9] shadow-sm">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
           {/* Kiri: Kembali & Pilih / Buat Undangan */}
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
               href="/"
-              className="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 hover:text-stone-900 inline-flex items-center gap-1.5 transition"
+              className="px-2.5 py-1.5 rounded-xl border border-[#E5DEC9] hover:bg-[#FAF7F0] inline-flex items-center gap-2 transition"
               title={`Kembali ke ${BRAND.name}`}
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span className="font-serif font-bold text-sm text-stone-900 hidden sm:inline">
-                {BRAND.name}
-              </span>
+              <ArrowLeft className="w-4 h-4 text-[#1F1F1D]" />
+              <img
+                src="/brand/logo-horizontal.png"
+                alt={BRAND.name}
+                className="h-7 w-auto object-contain hidden sm:block"
+              />
             </Link>
 
             <div className="flex items-center gap-2">
@@ -673,12 +686,12 @@ function EditorDashboardContent() {
               type="button"
               onClick={handleSave}
               disabled={saving}
-              className="px-4 py-2 rounded-xl bg-[#243B31] hover:bg-[#192B23] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shadow-sm transition disabled:opacity-60"
+              className="px-4 py-2 rounded-xl bg-[#1F1F1D] hover:bg-[#343430] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shadow-sm transition disabled:opacity-60"
             >
               {saving ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
-                <Save className="w-4 h-4 text-[#EAD092]" />
+                <Save className="w-4 h-4 text-[#C29542]" />
               )}
               <span>Simpan &amp; Buat Link</span>
             </button>
@@ -686,16 +699,16 @@ function EditorDashboardContent() {
             <button
               type="button"
               onClick={handleOpenLiveResult}
-              className="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200/80 text-amber-950 border border-amber-300/80 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition"
+              className="px-4 py-2 rounded-xl bg-[#FAF7F0] hover:bg-[#F0E9D8] text-[#1F1F1D] border border-[#C29542]/50 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition"
             >
               <span>Buka Hasil Undangan</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#C29542]" />
             </button>
 
             <button
               type="button"
               onClick={handleOpenActivateModal}
-              className="px-4 py-2 rounded-xl bg-[#1FAF5B] hover:bg-[#19994E] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shadow-sm transition"
+              className="px-4 py-2 rounded-xl bg-[#C29542] hover:bg-[#A87E32] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shadow-sm transition"
               title="Aktifkan Undangan (Rp 50.000 All-In)"
             >
               <MessageCircle className="w-4 h-4" />

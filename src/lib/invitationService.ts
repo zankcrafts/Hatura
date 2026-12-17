@@ -1,4 +1,5 @@
 import { getSupabaseClient } from "./supabase";
+import { compressImageInBrowser } from "./imageCompression";
 
 /**
  * ============================================================================
@@ -879,24 +880,29 @@ export const invitationService = {
   },
 
   /**
-   * Upload foto ke Supabase Storage bucket `invitation-media` jika aktif,
-   * atau fallback ke Base64 terkompresi jika mode lokal/offline.
+   * Kompres gambar di sisi browser (maks 1280px, WebP/JPEG ~0.78, < 300 KB)
+   * lalu upload ke Supabase Storage bucket `invitation-media` jika aktif,
+   * atau fallback ke Data URL terkompresi jika mode lokal/offline.
    */
   async uploadMedia(file: File, folder = "uploads"): Promise<string> {
+    const compressed = await compressImageInBrowser(file, {
+      maxWidth: 1280,
+      quality: 0.78,
+      maxTargetBytes: 300 * 1024,
+    });
+
     const sb = getSupabaseClient();
     if (sb) {
       try {
-        const compressedBlob = await compressImageToBlob(file, 1080, 0.8);
-        const uploadBody = compressedBlob || file;
         const cleanFolder = sanitizeSlug(folder) || "uploads";
         const fileName = `${cleanFolder}/${Date.now()}-${Math.random()
           .toString(36)
-          .slice(2, 8)}.jpg`;
+          .slice(2, 8)}.${compressed.extension}`;
 
         const { error: uploadError } = await sb.storage
           .from("invitation-media")
-          .upload(fileName, uploadBody, {
-            contentType: "image/jpeg",
+          .upload(fileName, compressed.blob, {
+            contentType: compressed.mimeType,
             upsert: false,
           });
 
@@ -909,11 +915,11 @@ export const invitationService = {
           }
         }
       } catch {
-        // Fallback ke Base64 di bawah
+        // Fallback ke Data URL terkompresi di bawah
       }
     }
 
-    return fileToCompressedBase64(file, 900, 0.78);
+    return compressed.dataUrl;
   },
 
   /**
