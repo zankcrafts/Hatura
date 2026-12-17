@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import type { MinimalisEditorialViewProps } from "./MinimalisEditorialView";
 import type { AttendanceStatus } from "@/lib/invitationService";
@@ -44,18 +44,40 @@ function MaskedLine({
   className?: string;
   immediate?: boolean;
 }) {
+  const outerRef = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(immediate);
+
+  useEffect(() => {
+    if (immediate) {
+      setVisible(true);
+      return;
+    }
+    const node = outerRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [immediate]);
+
   return (
-    <div className={`overflow-hidden ${className}`}>
+    <div ref={outerRef} className={`overflow-hidden ${className}`}>
       <motion.div
-        initial={{ y: "108%", opacity: 0 }}
-        {...(immediate
-          ? { animate: { y: "0%", opacity: 1 } }
-          : {
-              whileInView: { y: "0%", opacity: 1 },
-              viewport: { once: true, amount: 0.15 },
-            })}
+        initial={immediate ? { y: "100%", opacity: 0 } : false}
+        animate={
+          visible ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }
+        }
         transition={{
-          duration: 0.85,
+          duration: 0.8,
           delay,
           ease: [0.16, 1, 0.3, 1],
         }}
@@ -280,7 +302,7 @@ export default function EditorialTypoView({
                   <p className="text-[9px] uppercase tracking-[0.28em] text-[#7D776D]">
                     Location
                   </p>
-                  <p className="mt-1 text-xs uppercase tracking-[0.16em] font-medium truncate">
+                  <p className="mt-1 text-xs uppercase tracking-[0.16em] font-medium leading-relaxed">
                     {primaryVenue}
                   </p>
                 </div>
@@ -312,6 +334,121 @@ export default function EditorialTypoView({
         </aside>
       )}
 
+      {/* ===================================================================
+          COVER PEMBUKA EDITORIAL TYPOGRAPHY (TIRAI ATAS + MASKED SLIDE-UP)
+          Ditempatkan langsung di root agar `absolute inset-0` pas 600px di HP Preview!
+      =================================================================== */}
+      <div
+        aria-hidden={isOpened}
+        className={`${
+          forceMobileLayout
+            ? "absolute inset-0"
+            : "fixed inset-y-0 right-0 left-0 lg:left-[60%]"
+        } z-50 bg-[#FAF7F0] text-[#1F1F1D] flex flex-col justify-between transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isOpened
+            ? "-translate-y-full pointer-events-none"
+            : "translate-y-0"
+        }`}
+      >
+        {/* Top Hairline Bar */}
+        <div className="grid grid-cols-2 border-b border-[#1F1F1D]/15 px-6 py-4 text-[9px] uppercase tracking-[0.28em] text-[#6C675E]">
+          <span>EDITION {dateParts.year}</span>
+          <span className="text-right text-[#1F1F1D] font-medium">
+            {dotDate}
+          </span>
+        </div>
+
+        {/* Center Typographic Composition (Mewah Dengan Foto maupun Tanpa Foto) */}
+        <div className="flex-1 flex flex-col justify-center px-7 py-4 overflow-hidden">
+          <MaskedLine immediate delay={0.05}>
+            <p className="text-[10px] uppercase tracking-[0.32em] text-[#C29542] font-semibold mb-2.5">
+              Wedding Invitation
+            </p>
+          </MaskedLine>
+
+          <MaskedLine immediate delay={0.14}>
+            <h2 className="font-serif text-5xl sm:text-6xl font-normal leading-[0.94] tracking-tight text-[#1F1F1D]">
+              {groomName}
+            </h2>
+          </MaskedLine>
+
+          <MaskedLine immediate delay={0.22}>
+            <div className="flex items-baseline gap-3 mt-1">
+              <span className="font-serif italic text-3xl sm:text-4xl text-[#C29542] font-light">
+                &amp;
+              </span>
+              <h2 className="font-serif italic text-5xl sm:text-6xl font-light leading-[0.95] text-[#1F1F1D]">
+                {brideName}
+              </h2>
+            </div>
+          </MaskedLine>
+
+          {hasCoverPhoto ? (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.9, delay: 0.3 }}
+              className={`mt-4 border border-[#1F1F1D]/20 p-2 bg-white overflow-hidden ${
+                forceMobileLayout ? "max-h-36" : "max-h-48"
+              }`}
+            >
+              <img
+                src={invitation.coverPhotoUrl}
+                alt={coupleShortTitle}
+                className={`w-full object-cover ${
+                  forceMobileLayout ? "h-32" : "h-40"
+                }`}
+              />
+            </motion.div>
+          ) : (
+            <div className="mt-6 py-5 border-y border-[#1F1F1D]/15 flex items-center justify-between">
+              <div>
+                <p className="text-[9px] uppercase tracking-[0.28em] text-[#7D776D]">
+                  Monogram
+                </p>
+                <p className="font-serif italic text-4xl text-[#1F1F1D] mt-1">
+                  {groomInitial} / {brideInitial}
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="text-[9px] uppercase tracking-[0.28em] text-[#7D776D]">
+                  Save The Date
+                </p>
+                <p className="font-serif text-2xl text-[#1F1F1D] mt-1">
+                  {dateParts.dayNumber} {dateParts.monthName} {dateParts.year}
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Bottom Architectural Guest Ledger + CTA */}
+        <div className="border-t border-[#1F1F1D]/15 bg-white/75 backdrop-blur-sm px-7 py-5">
+          <div className="flex items-baseline justify-between gap-3 mb-3.5">
+            <div>
+              <p className="text-[9px] uppercase tracking-[0.28em] text-[#7D776D]">
+                Kepada Yth.
+              </p>
+              <p className="mt-1 font-serif text-2xl text-[#1F1F1D] break-words">
+                {displayGuest}
+              </p>
+            </div>
+            <span className="text-[9px] uppercase tracking-[0.26em] text-[#C29542] font-semibold shrink-0">
+              VIP GUEST
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={onOpenInvitation}
+            className="w-full py-3.5 px-6 bg-[#1F1F1D] hover:bg-[#C29542] text-[#FAF7F0] text-[10px] uppercase tracking-[0.3em] font-medium flex items-center justify-center gap-2.5 transition-colors duration-300"
+          >
+            <MailOpen className="w-3.5 h-3.5" />
+            <span>Buka Undangan</span>
+          </button>
+        </div>
+      </div>
+
       {/* =====================================================================
           KOLOM KANAN (40% SCROLLABLE DI DESKTOP, 100% DI MOBILE)
       ===================================================================== */}
@@ -320,115 +457,6 @@ export default function EditorialTypoView({
           forceMobileLayout ? "" : "lg:ml-[60%] lg:w-[40%]"
         } min-h-screen bg-[#FAF7F0]`}
       >
-        {/* ===================================================================
-            COVER PEMBUKA EDITORIAL TYPOGRAPHY (TIRAI ATAS + MASKED SLIDE-UP)
-        =================================================================== */}
-        <div
-          aria-hidden={isOpened}
-          className={`${
-            forceMobileLayout
-              ? "absolute inset-0"
-              : "fixed inset-y-0 right-0 left-0 lg:left-[60%]"
-          } z-50 bg-[#FAF7F0] text-[#1F1F1D] flex flex-col justify-between transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            isOpened
-              ? "-translate-y-full pointer-events-none"
-              : "translate-y-0"
-          }`}
-        >
-          {/* Top Hairline Bar */}
-          <div className="grid grid-cols-2 border-b border-[#1F1F1D]/15 px-6 py-4 text-[9px] uppercase tracking-[0.28em] text-[#6C675E]">
-            <span>EDITION {dateParts.year}</span>
-            <span className="text-right text-[#1F1F1D] font-medium">
-              {dotDate}
-            </span>
-          </div>
-
-          {/* Center Typographic Composition (Mewah Dengan Foto maupun Tanpa Foto) */}
-          <div className="flex-1 flex flex-col justify-center px-7 py-6 overflow-hidden">
-            <MaskedLine immediate delay={0.05}>
-              <p className="text-[10px] uppercase tracking-[0.32em] text-[#C29542] font-semibold mb-3">
-                Wedding Invitation
-              </p>
-            </MaskedLine>
-
-            <MaskedLine immediate delay={0.14}>
-              <h2 className="font-serif text-5xl sm:text-6xl font-normal leading-[0.94] tracking-tight text-[#1F1F1D]">
-                {groomName}
-              </h2>
-            </MaskedLine>
-
-            <MaskedLine immediate delay={0.22}>
-              <div className="flex items-baseline gap-3 mt-1">
-                <span className="font-serif italic text-3xl sm:text-4xl text-[#C29542] font-light">
-                  &amp;
-                </span>
-                <h2 className="font-serif italic text-5xl sm:text-6xl font-light leading-[0.95] text-[#1F1F1D]">
-                  {brideName}
-                </h2>
-              </div>
-            </MaskedLine>
-
-            {hasCoverPhoto ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.9, delay: 0.3 }}
-                className="mt-6 border border-[#1F1F1D]/20 p-2 bg-white max-h-48 overflow-hidden"
-              >
-                <img
-                  src={invitation.coverPhotoUrl}
-                  alt={coupleShortTitle}
-                  className="w-full h-40 object-cover"
-                />
-              </motion.div>
-            ) : (
-              <div className="mt-7 py-6 border-y border-[#1F1F1D]/15 flex items-center justify-between">
-                <div>
-                  <p className="text-[9px] uppercase tracking-[0.28em] text-[#7D776D]">
-                    Monogram
-                  </p>
-                  <p className="font-serif italic text-4xl text-[#1F1F1D] mt-1">
-                    {groomInitial} / {brideInitial}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <p className="text-[9px] uppercase tracking-[0.28em] text-[#7D776D]">
-                    Save The Date
-                  </p>
-                  <p className="font-serif text-2xl text-[#1F1F1D] mt-1">
-                    {dateParts.dayNumber} {dateParts.monthName} {dateParts.year}
-                  </p>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Bottom Architectural Guest Ledger + CTA */}
-          <div className="border-t border-[#1F1F1D]/15 bg-white/75 backdrop-blur-sm px-7 py-6">
-            <div className="flex items-baseline justify-between gap-3 mb-4">
-              <div>
-                <p className="text-[9px] uppercase tracking-[0.28em] text-[#7D776D]">
-                  Kepada Yth.
-                </p>
-                <p className="mt-1 font-serif text-2xl text-[#1F1F1D] break-words">
-                  {displayGuest}
-                </p>
-              </div>
-              <span className="text-[9px] uppercase tracking-[0.26em] text-[#C29542] font-semibold shrink-0">
-                VIP GUEST
-              </span>
-            </div>
-
-            <button
-              type="button"
-              onClick={onOpenInvitation}
-              className="w-full py-3.5 px-6 bg-[#1F1F1D] hover:bg-[#C29542] text-[#FAF7F0] text-[10px] uppercase tracking-[0.3em] font-medium flex items-center justify-center gap-2.5 transition-colors duration-300"
-            >
-              <MailOpen className="w-3.5 h-3.5" />
-              <span>Buka Undangan</span>
-            </button>
-          </div>
-        </div>
 
         {/* ===================================================================
             HEADER EDITORIAL & MARQUEE RIBBON
@@ -441,17 +469,17 @@ export default function EditorialTypoView({
             </div>
 
             <div className="mt-7">
-              <MaskedLine delay={0.04}>
+              <MaskedLine immediate delay={0.04}>
                 <p className="text-[10px] uppercase tracking-[0.32em] text-[#C29542] font-semibold">
                   The Marriage Of
                 </p>
               </MaskedLine>
-              <MaskedLine delay={0.12} className="mt-2">
+              <MaskedLine immediate delay={0.12} className="mt-2">
                 <h1 className="font-serif text-5xl sm:text-6xl font-normal leading-[0.92] text-[#1F1F1D]">
                   {groomName}
                 </h1>
               </MaskedLine>
-              <MaskedLine delay={0.2}>
+              <MaskedLine immediate delay={0.2}>
                 <div className="flex items-baseline gap-3 mt-1">
                   <span className="font-serif italic text-3xl text-[#C29542]">
                     &amp;

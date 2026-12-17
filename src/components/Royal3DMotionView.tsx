@@ -405,6 +405,126 @@ export default function Royal3DMotionView({
         </aside>
       )}
 
+      {/* ===================================================================
+          COVER PEMBUKA 3D: PINTU GERBANG GANDA + SEGEL BULAT EMAS
+          Ditempatkan langsung di root agar `absolute inset-0` pas 600px di HP Preview!
+      =================================================================== */}
+      <div
+        aria-hidden={isOpened}
+        className={`${
+          forceMobileLayout
+            ? "absolute inset-0"
+            : "fixed inset-y-0 right-0 left-0 lg:left-[60%]"
+        } z-50 perspective-1200 transition-opacity duration-500 ${
+          isOpened
+            ? "pointer-events-none opacity-0 delay-700"
+            : "opacity-100"
+        }`}
+      >
+        {/* Daun Pintu Kiri */}
+        <div
+          style={{
+            transformOrigin: "left center",
+            transform: isOpened ? "rotateY(-108deg)" : "rotateY(0deg)",
+            transition: "transform 1150ms cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
+          className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-br from-[#23211D] via-[#191815] to-[#12110F] border-r border-[#C29542]/60 shadow-[12px_0_35px_rgba(0,0,0,0.55)] overflow-hidden backface-hidden will-change-transform"
+        >
+          <div className="absolute inset-3 border border-[#C29542]/35 pointer-events-none" />
+          <div className="absolute inset-5 border border-[#C29542]/15 pointer-events-none" />
+          <div className="absolute top-3 left-3">
+            <RoyalCornerFiligree position="tl" className="w-9 h-9" />
+          </div>
+          <div className="absolute bottom-3 left-3">
+            <RoyalCornerFiligree position="bl" className="w-9 h-9" />
+          </div>
+          <GoldLightParticles className="opacity-65" />
+        </div>
+
+        {/* Daun Pintu Kanan */}
+        <div
+          style={{
+            transformOrigin: "right center",
+            transform: isOpened ? "rotateY(108deg)" : "rotateY(0deg)",
+            transition: "transform 1150ms cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
+          className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-bl from-[#23211D] via-[#191815] to-[#12110F] border-l border-[#C29542]/60 shadow-[-12px_0_35px_rgba(0,0,0,0.55)] overflow-hidden backface-hidden will-change-transform"
+        >
+          <div className="absolute inset-3 border border-[#C29542]/35 pointer-events-none" />
+          <div className="absolute inset-5 border border-[#C29542]/15 pointer-events-none" />
+          <div className="absolute top-3 right-3">
+            <RoyalCornerFiligree position="tr" className="w-9 h-9" />
+          </div>
+          <div className="absolute bottom-3 right-3">
+            <RoyalCornerFiligree position="br" className="w-9 h-9" />
+          </div>
+          <GoldLightParticles className="opacity-65" />
+        </div>
+
+        {/* Konten Tengah & Segel Bulat Kerajaan */}
+        <div
+          className={`relative z-20 h-full w-full flex flex-col items-center justify-between px-6 ${
+            forceMobileLayout ? "py-7" : "py-10"
+          } text-center text-[#FAF7F0] transition-all duration-700 ease-out ${
+            isOpened
+              ? "opacity-0 scale-90 pointer-events-none"
+              : "opacity-100 scale-100"
+          }`}
+        >
+          <div className="pt-2">
+            <p className="text-[10px] uppercase tracking-[0.35em] text-[#E6C987]">
+              The Wedding Celebration Of
+            </p>
+            <h2 className="mt-2 font-serif text-3xl sm:text-4xl text-[#FAF7F0] tracking-wide">
+              {groomName}{" "}
+              <span className="italic text-[#C29542]">&amp;</span> {brideName}
+            </h2>
+          </div>
+
+          {/* Segel Bulat Emas 3D di Tengah Gerbang */}
+          <div className="relative my-auto flex flex-col items-center">
+            <div
+              className={`relative ${
+                forceMobileLayout ? "w-24 h-24" : "w-32 h-32"
+              } rounded-full p-1.5 bg-gradient-to-b from-[#E8CB88] via-[#C29542] to-[#8C6723] shadow-[0_14px_40px_rgba(0,0,0,0.65),0_0_28px_rgba(194,149,66,0.38)] flex items-center justify-center`}
+            >
+              <div className="w-full h-full rounded-full bg-[#191815] border border-[#E8CB88]/50 flex flex-col items-center justify-center px-2">
+                <span className="font-serif italic text-3xl text-[#E8CB88] leading-none">
+                  {groomInitial}
+                  <span className="text-lg text-[#C29542] mx-0.5">&amp;</span>
+                  {brideInitial}
+                </span>
+                <span className="mt-1.5 text-[8px] uppercase tracking-[0.28em] text-[#C29542]">
+                  Royal Seal
+                </span>
+              </div>
+            </div>
+            <p className="mt-3 text-[10px] uppercase tracking-[0.28em] text-[#E6C987]/85">
+              {formatIndonesianDate(invitation.akad.date)}
+            </p>
+          </div>
+
+          {/* Kartu Nama Tamu & Tombol Buka Gerbang 3D */}
+          <div className="w-full max-w-xs rounded-2xl border border-[#C29542]/45 bg-[#1F1D19]/90 backdrop-blur-md px-5 py-4 shadow-2xl">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-[#E6C987]/80">
+              Kepada Yth. Bapak/Ibu/Saudara/i
+            </p>
+            <p className="mt-1 font-serif text-2xl text-white break-words">
+              {displayGuest}
+            </p>
+            <div className="w-12 h-[1px] bg-[#C29542]/50 mx-auto my-3" />
+            <button
+              type="button"
+              onClick={onOpenInvitation}
+              className="w-full py-3 px-5 rounded-full bg-gradient-to-r from-[#C29542] via-[#D6AC5C] to-[#B68835] hover:brightness-105 active:scale-[0.98] text-[#1A1815] font-semibold text-xs uppercase tracking-[0.22em] shadow-[0_10px_25px_-5px_rgba(194,149,66,0.55)] flex items-center justify-center gap-2 transition"
+            >
+              <MailOpen className="w-3.5 h-3.5" />
+              <span>Buka Undangan</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
       {/* =====================================================================
           KOLOM KANAN (40% SCROLLABLE DI DESKTOP, 100% DI MOBILE)
       ===================================================================== */}
@@ -413,125 +533,6 @@ export default function Royal3DMotionView({
           forceMobileLayout ? "" : "lg:ml-[60%] lg:w-[40%]"
         } min-h-screen bg-[#FAF7F0]`}
       >
-        {/* ===================================================================
-            COVER PEMBUKA 3D: PINTU GERBANG GANDA + SEGEL BULAT EMAS
-            (`perspective: 1200px` + `rotateY` halus)
-        =================================================================== */}
-        <div
-          aria-hidden={isOpened}
-          className={`${
-            forceMobileLayout
-              ? "absolute inset-0"
-              : "fixed inset-y-0 right-0 left-0 lg:left-[60%]"
-          } z-50 perspective-1200 transition-opacity duration-500 ${
-            isOpened
-              ? "pointer-events-none opacity-0 delay-700"
-              : "opacity-100"
-          }`}
-        >
-          {/* Daun Pintu Kiri */}
-          <div
-            style={{
-              transformOrigin: "left center",
-              transform: isOpened
-                ? "rotateY(-108deg)"
-                : "rotateY(0deg)",
-              transition:
-                "transform 1150ms cubic-bezier(0.22, 1, 0.36, 1)",
-            }}
-            className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-br from-[#23211D] via-[#191815] to-[#12110F] border-r border-[#C29542]/60 shadow-[12px_0_35px_rgba(0,0,0,0.55)] overflow-hidden backface-hidden will-change-transform"
-          >
-            <div className="absolute inset-3 border border-[#C29542]/35 pointer-events-none" />
-            <div className="absolute inset-5 border border-[#C29542]/15 pointer-events-none" />
-            <div className="absolute top-3 left-3">
-              <RoyalCornerFiligree position="tl" className="w-9 h-9" />
-            </div>
-            <div className="absolute bottom-3 left-3">
-              <RoyalCornerFiligree position="bl" className="w-9 h-9" />
-            </div>
-            <GoldLightParticles className="opacity-65" />
-          </div>
-
-          {/* Daun Pintu Kanan */}
-          <div
-            style={{
-              transformOrigin: "right center",
-              transform: isOpened
-                ? "rotateY(108deg)"
-                : "rotateY(0deg)",
-              transition:
-                "transform 1150ms cubic-bezier(0.22, 1, 0.36, 1)",
-            }}
-            className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-bl from-[#23211D] via-[#191815] to-[#12110F] border-l border-[#C29542]/60 shadow-[-12px_0_35px_rgba(0,0,0,0.55)] overflow-hidden backface-hidden will-change-transform"
-          >
-            <div className="absolute inset-3 border border-[#C29542]/35 pointer-events-none" />
-            <div className="absolute inset-5 border border-[#C29542]/15 pointer-events-none" />
-            <div className="absolute top-3 right-3">
-              <RoyalCornerFiligree position="tr" className="w-9 h-9" />
-            </div>
-            <div className="absolute bottom-3 right-3">
-              <RoyalCornerFiligree position="br" className="w-9 h-9" />
-            </div>
-            <GoldLightParticles className="opacity-65" />
-          </div>
-
-          {/* Konten Tengah & Segel Bulat Kerajaan */}
-          <div
-            className={`relative z-20 h-full w-full flex flex-col items-center justify-between px-6 py-10 text-center text-[#FAF7F0] transition-all duration-700 ease-out ${
-              isOpened
-                ? "opacity-0 scale-90 pointer-events-none"
-                : "opacity-100 scale-100"
-            }`}
-          >
-            <div className="pt-2">
-              <p className="text-[10px] uppercase tracking-[0.35em] text-[#E6C987]">
-                The Wedding Celebration Of
-              </p>
-              <h2 className="mt-2.5 font-serif text-3xl sm:text-4xl text-[#FAF7F0] tracking-wide">
-                {groomName}{" "}
-                <span className="italic text-[#C29542]">&amp;</span> {brideName}
-              </h2>
-            </div>
-
-            {/* Segel Bulat Emas 3D di Tengah Gerbang */}
-            <div className="relative my-auto flex flex-col items-center">
-              <div className="relative w-32 h-32 rounded-full p-1.5 bg-gradient-to-b from-[#E8CB88] via-[#C29542] to-[#8C6723] shadow-[0_14px_40px_rgba(0,0,0,0.65),0_0_28px_rgba(194,149,66,0.38)] flex items-center justify-center">
-                <div className="w-full h-full rounded-full bg-[#191815] border border-[#E8CB88]/50 flex flex-col items-center justify-center px-2">
-                  <span className="font-serif italic text-3xl text-[#E8CB88] leading-none">
-                    {groomInitial}
-                    <span className="text-lg text-[#C29542] mx-0.5">&amp;</span>
-                    {brideInitial}
-                  </span>
-                  <span className="mt-1.5 text-[8px] uppercase tracking-[0.28em] text-[#C29542]">
-                    Royal Seal
-                  </span>
-                </div>
-              </div>
-              <p className="mt-4 text-[10px] uppercase tracking-[0.28em] text-[#E6C987]/85">
-                {formatIndonesianDate(invitation.akad.date)}
-              </p>
-            </div>
-
-            {/* Kartu Nama Tamu & Tombol Buka Gerbang 3D */}
-            <div className="w-full max-w-xs rounded-2xl border border-[#C29542]/45 bg-[#1F1D19]/90 backdrop-blur-md px-5 py-5 shadow-2xl">
-              <p className="text-[10px] uppercase tracking-[0.28em] text-[#E6C987]/80">
-                Kepada Yth. Bapak/Ibu/Saudara/i
-              </p>
-              <p className="mt-1.5 font-serif text-2xl text-white break-words">
-                {displayGuest}
-              </p>
-              <div className="w-12 h-[1px] bg-[#C29542]/50 mx-auto my-3.5" />
-              <button
-                type="button"
-                onClick={onOpenInvitation}
-                className="w-full py-3 px-5 rounded-full bg-gradient-to-r from-[#C29542] via-[#D6AC5C] to-[#B68835] hover:brightness-105 active:scale-[0.98] text-[#1A1815] font-semibold text-xs uppercase tracking-[0.22em] shadow-[0_10px_25px_-5px_rgba(194,149,66,0.55)] flex items-center justify-center gap-2 transition"
-              >
-                <MailOpen className="w-3.5 h-3.5" />
-                <span>Buka Undangan</span>
-              </button>
-            </div>
-          </div>
-        </div>
 
         {/* ===================================================================
             1. HERO PEMBUKA ISI UNDANGAN (DARK ROYAL CHARCOAL + GOLD PARTICLES)
