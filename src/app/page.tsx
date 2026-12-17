@@ -44,7 +44,13 @@ interface CatalogThemeItem {
   subtitle: string;
   styleTag: string;
   withPhoto: boolean;
-  visualTheme: "minimalis" | "klasik" | "islami";
+  supportsNoPhoto?: boolean;
+  visualTheme:
+    | "minimalis"
+    | "klasik"
+    | "islami"
+    | "royal-3d-motion"
+    | "editorial-typo";
   previewTitle: string;
   previewDate: string;
   previewHeader: string;
@@ -54,9 +60,51 @@ interface CatalogThemeItem {
   demoHref: string;
   editorHref: string;
   badge?: string;
+  isTrendingNew?: boolean;
 }
 
 const CATALOG_THEMES: CatalogThemeItem[] = [
+  {
+    id: "royal-3d-motion",
+    title: "Royal 3D Motion",
+    subtitle:
+      "Gerbang ganda 3D perspektif dengan segel emas bulat, efek parallax berlapis, tilt kartu 3D, & partikel cahaya emas.",
+    styleTag: "3D Interactive Motion",
+    withPhoto: true,
+    visualTheme: "royal-3d-motion",
+    previewTitle: "Raka & Nadia",
+    previewDate: "19 . 06 . 2027",
+    previewHeader: "THE ROYAL WEDDING",
+    previewImage:
+      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80",
+    monogramPair: ["R", "N"],
+    swatches: ["#171614", "#C29542", "#E8CB88", "#FAF7F0"],
+    demoHref: "/u/raka-nadia",
+    editorHref: "/editor?theme=royal-3d-motion",
+    badge: "BARU • TREN",
+    isTrendingNew: true,
+  },
+  {
+    id: "editorial-typo",
+    title: "Editorial Typography",
+    subtitle:
+      "Majalah modern berkonsep tipografi kinetik masked slide-up, grid arsitektural 1px, & marquee berjalan (mewah dengan/tanpa foto).",
+    styleTag: "Kinetic Magazine",
+    withPhoto: true,
+    supportsNoPhoto: true,
+    visualTheme: "editorial-typo",
+    previewTitle: "Dimas & Clara",
+    previewDate: "21 . 08 . 2027",
+    previewHeader: "EDITION 01 • JOURNAL",
+    previewImage:
+      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80",
+    monogramPair: ["D", "C"],
+    swatches: ["#FAF7F0", "#FFFFFF", "#C29542", "#1F1F1D"],
+    demoHref: "/u/dimas-clara",
+    editorHref: "/editor?theme=editorial-typo",
+    badge: "BARU • TREN",
+    isTrendingNew: true,
+  },
   {
     id: "minimalis-editorial",
     title: "Minimalis Luxury Editorial",
@@ -182,7 +230,7 @@ const HOW_IT_WORKS = [
 ];
 
 const ALL_IN_FEATURES = [
-  "Akses semua tema pernikahan (Minimalis, Klasik Jawa, & Islami)",
+  "Akses semua 5 tema pernikahan (termasuk Royal 3D & Editorial Typo)",
   "Custom nama tamu tanpa batas (Unlimited) + Generator Link WA",
   "Amplop digital (Rekening Bank / E-Wallet) & tombol salin nomor",
   "RSVP konfirmasi kehadiran & buku ucapan/doa tamu",
@@ -226,7 +274,8 @@ export default function HighConversionLandingPage() {
       return (
         selectedPhotoStyle === "semua" ||
         (selectedPhotoStyle === "dengan-foto" && item.withPhoto) ||
-        (selectedPhotoStyle === "tanpa-foto" && !item.withPhoto)
+        (selectedPhotoStyle === "tanpa-foto" &&
+          (!item.withPhoto || item.supportsNoPhoto))
       );
     });
   }, [selectedPhotoStyle]);
@@ -492,7 +541,11 @@ export default function HighConversionLandingPage() {
                 <Link
                   href={item.demoHref}
                   className={`relative pt-7 pb-5 px-4 flex items-center justify-center overflow-hidden ${
-                    item.visualTheme === "klasik"
+                    item.visualTheme === "royal-3d-motion"
+                      ? "bg-gradient-to-b from-[#23201B] via-[#181613] to-[#100F0D]"
+                      : item.visualTheme === "editorial-typo"
+                      ? "bg-gradient-to-b from-[#F5F1E6] to-[#E8E0CE]"
+                      : item.visualTheme === "klasik"
                       ? "bg-gradient-to-b from-[#342015] to-[#1F120B]"
                       : item.visualTheme === "islami"
                       ? "bg-gradient-to-b from-[#E5F2EB] to-[#CFE6DA]"
@@ -500,24 +553,112 @@ export default function HighConversionLandingPage() {
                   }`}
                 >
                   {item.badge && (
-                    <span className="absolute top-3.5 right-3.5 z-20 px-2.5 py-1 rounded-full bg-amber-400 text-stone-950 text-[10px] font-bold uppercase tracking-wider shadow">
+                    <span
+                      className={`absolute top-3.5 right-3.5 z-20 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow ${
+                        item.isTrendingNew
+                          ? "bg-gradient-to-r from-[#C29542] via-[#E0B866] to-[#B68631] text-[#181715] ring-1 ring-white/50"
+                          : "bg-amber-400 text-stone-950"
+                      }`}
+                    >
                       {item.badge}
                     </span>
                   )}
 
                   <span
                     className={`absolute top-3.5 left-3.5 z-20 px-2.5 py-1 rounded-full text-[10px] font-semibold backdrop-blur-md ${
-                      item.withPhoto
+                      item.supportsNoPhoto
+                        ? "bg-[#1F1F1D]/90 text-[#FAF7F0]"
+                        : item.withPhoto
                         ? "bg-white/90 text-stone-800"
                         : "bg-emerald-900/90 text-emerald-50"
                     }`}
                   >
-                    {item.withPhoto ? "Dengan Foto" : "Tanpa Foto"}
+                    {item.supportsNoPhoto
+                      ? "Dengan / Tanpa Foto"
+                      : item.withPhoto
+                      ? "Dengan Foto"
+                      : "Tanpa Foto"}
                   </span>
 
                   <div className="group-hover:-translate-y-1.5 transition-transform duration-500">
                     <PhoneFrame size="sm">
                       {/* Isi Layar Mini HP */}
+                      {item.visualTheme === "royal-3d-motion" && (
+                        <div className="relative w-full h-full bg-[#171614] text-[#FAF7F0] flex flex-col items-center justify-between p-3.5 text-center overflow-hidden">
+                          {/* Belahan Gerbang Ganda */}
+                          <div className="absolute inset-y-0 left-0 w-1/2 border-r border-[#C29542]/55 bg-gradient-to-br from-[#23211C] to-[#151412]" />
+                          <div className="absolute inset-y-0 right-0 w-1/2 border-l border-[#C29542]/55 bg-gradient-to-bl from-[#23211C] to-[#151412]" />
+                          <div className="absolute inset-2 border border-[#C29542]/40 pointer-events-none" />
+
+                          <div className="relative z-10 pt-3">
+                            <p className="text-[6.5px] uppercase tracking-[0.25em] text-[#E8CB88]">
+                              {item.previewHeader}
+                            </p>
+                            <p className="font-serif text-base text-white mt-0.5 leading-tight">
+                              {item.previewTitle}
+                            </p>
+                          </div>
+
+                          {/* Segel Bulat 3D */}
+                          <div className="relative z-10 w-14 h-14 rounded-full p-0.5 bg-gradient-to-b from-[#E8CB88] via-[#C29542] to-[#8C6723] shadow-[0_6px_18px_rgba(0,0,0,0.7)] flex items-center justify-center">
+                            <div className="w-full h-full rounded-full bg-[#181715] border border-[#E8CB88]/40 flex items-center justify-center font-serif italic text-sm text-[#E8CB88]">
+                              {item.monogramPair?.[0]}&amp;{item.monogramPair?.[1]}
+                            </div>
+                          </div>
+
+                          <div className="relative z-10 w-full">
+                            <p className="text-[6.5px] tracking-[0.22em] text-[#E8CB88]/85 mb-1.5">
+                              {item.previewDate}
+                            </p>
+                            <span className="block w-full py-1 rounded-full bg-gradient-to-r from-[#C29542] to-[#DFB765] text-[#181715] text-[7px] font-bold uppercase tracking-wider">
+                              Buka Gerbang 3D
+                            </span>
+                          </div>
+                        </div>
+                      )}
+
+                      {item.visualTheme === "editorial-typo" && (
+                        <div className="relative w-full h-full bg-[#FAF7F0] text-[#1F1F1D] flex flex-col justify-between text-left overflow-hidden">
+                          <div className="px-3 pt-4 pb-1.5 border-b border-[#1F1F1D]/15 flex items-center justify-between text-[6px] uppercase tracking-[0.22em] text-[#6C675E]">
+                            <span>01 / EDITION</span>
+                            <span>{item.previewDate}</span>
+                          </div>
+
+                          <div className="px-3.5 py-2 flex-1 flex flex-col justify-center">
+                            <p className="text-[6px] uppercase tracking-[0.26em] text-[#C29542] font-bold mb-1">
+                              WEDDING JOURNAL
+                            </p>
+                            <p className="font-serif text-2xl leading-[0.92] text-[#1F1F1D]">
+                              Dimas
+                            </p>
+                            <p className="font-serif italic text-2xl leading-[0.95] text-[#1F1F1D]">
+                              <span className="text-[#C29542] text-base mr-1">
+                                &amp;
+                              </span>
+                              Clara
+                            </p>
+                            <div className="mt-2.5 grid grid-cols-2 border border-[#1F1F1D]/20 bg-white text-[6.5px]">
+                              <div className="p-1.5 border-r border-[#1F1F1D]/20 font-serif text-xs font-semibold">
+                                21 AUG
+                              </div>
+                              <div className="p-1.5 uppercase tracking-wider text-[#6C675E] flex items-center">
+                                KEMANG
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <div className="bg-[#1F1F1D] text-[#FAF7F0] py-0.5 px-2 text-[5.5px] uppercase tracking-[0.24em] whitespace-nowrap overflow-hidden">
+                              DIMAS &amp; CLARA • 21.08.2027 • WEDDING
+                            </div>
+                            <div className="p-2.5 bg-white border-t border-[#1F1F1D]/15">
+                              <span className="block w-full py-1 bg-[#1F1F1D] text-[#FAF7F0] text-center text-[6.5px] uppercase tracking-[0.22em]">
+                                Buka Undangan
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      )}
                       {item.visualTheme === "minimalis" && (
                         <div className="relative w-full h-full bg-[#171513] text-white flex flex-col justify-between p-4 text-center">
                           {item.previewImage && (
@@ -935,7 +1076,13 @@ export default function HighConversionLandingPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-medium">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-medium">
+            <Link href="/u/raka-nadia" className="hover:text-white transition">
+              Demo Royal 3D Motion
+            </Link>
+            <Link href="/u/dimas-clara" className="hover:text-white transition">
+              Demo Editorial Typography
+            </Link>
             <Link href="/u/andi-siti" className="hover:text-white transition">
               Demo Minimalis Editorial
             </Link>

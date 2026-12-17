@@ -12,6 +12,8 @@ import {
 } from "@/lib/invitationService";
 
 const DEMO_TABS = [
+  { slug: "raka-nadia", label: "Royal 3D ✨" },
+  { slug: "dimas-clara", label: "Editorial ✨" },
   { slug: "andi-siti", label: "Minimalis" },
   { slug: "bima-ayu", label: "Klasik Jawa" },
   { slug: "fajar-zahra", label: "Islami" },
@@ -22,10 +24,11 @@ const DEMO_TABS = [
  * (komponen yang sama dengan halaman /u/[slug]).
  */
 export default function HeroPhoneMockup() {
+  const initialDemo =
+    DEMO_INVITATIONS.find((d) => d.slug === DEMO_TABS[0].slug) ||
+    DEMO_INVITATIONS[0];
   const [activeSlug, setActiveSlug] = useState(DEMO_TABS[0].slug);
-  const [invitation, setInvitation] = useState<InvitationData>(
-    DEMO_INVITATIONS[0]
-  );
+  const [invitation, setInvitation] = useState<InvitationData>(initialDemo);
 
   useEffect(() => {
     let mounted = true;
@@ -43,16 +46,16 @@ export default function HeroPhoneMockup() {
 
   return (
     <div className="flex flex-col items-center">
-      {/* Pemilih tema demo */}
-      <div className="mb-4 inline-flex rounded-full bg-white border border-stone-200 p-1 shadow-sm">
+      {/* Pemilih tema demo (responsif tanpa horizontal overflow di layar HP) */}
+      <div className="mb-4 inline-flex flex-wrap items-center justify-center gap-1 rounded-2xl sm:rounded-full bg-white border border-stone-200 p-1.5 shadow-sm max-w-full">
         {DEMO_TABS.map((tab) => (
           <button
             key={tab.slug}
             type="button"
             onClick={() => setActiveSlug(tab.slug)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
+            className={`px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition whitespace-nowrap ${
               activeSlug === tab.slug
-                ? "bg-[#243B31] text-white shadow"
+                ? "bg-[#1F1F1D] text-[#FAF7F0] shadow"
                 : "text-stone-600 hover:text-stone-900"
             }`}
           >

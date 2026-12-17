@@ -23,6 +23,8 @@ import {
   MinimalisLeafDivider,
 } from "./ThemeOrnaments";
 import MinimalisEditorialView from "./MinimalisEditorialView";
+import Royal3DMotionView from "./Royal3DMotionView";
+import EditorialTypoView from "./EditorialTypoView";
 import {
   CalendarPlus,
   Check,
@@ -133,6 +135,38 @@ const THEME_PALETTES: Record<InvitationData["theme"], ThemePalette> = {
     badgeBg: "bg-[#E6F4EC] text-[#0F4D34]",
     inputBg: "bg-[#F9FCFA] border-emerald-800/20 text-[#0F3828]",
   },
+  "royal-3d-motion": {
+    pageBg: "bg-[#FAF7F0]",
+    panelBg: "bg-[#171614]",
+    cardBg: "bg-white",
+    cardBorder: "border-[#C29542]/35",
+    accentBg: "bg-[#C29542]",
+    accentHover: "hover:bg-[#A87E32]",
+    accentText: "text-[#9A732B]",
+    accentSoftBg: "bg-[#F3EDE0]",
+    headingText: "text-[#1F1F1D]",
+    bodyText: "text-[#4F4B45]",
+    mutedText: "text-[#7D776D]",
+    navBg: "bg-[#181715]/90 border-[#C29542]/45",
+    badgeBg: "bg-[#F3EDE0] text-[#8E6925]",
+    inputBg: "bg-[#FAF7F0] border-[#DED6C6] text-[#1F1F1D]",
+  },
+  "editorial-typo": {
+    pageBg: "bg-[#FAF7F0]",
+    panelBg: "bg-[#FAF7F0]",
+    cardBg: "bg-white",
+    cardBorder: "border-[#1F1F1D]/20",
+    accentBg: "bg-[#1F1F1D]",
+    accentHover: "hover:bg-[#C29542]",
+    accentText: "text-[#C29542]",
+    accentSoftBg: "bg-[#F3EDE0]",
+    headingText: "text-[#1F1F1D]",
+    bodyText: "text-[#4F4B45]",
+    mutedText: "text-[#7D776D]",
+    navBg: "bg-[#FAF7F0]/95 border-[#1F1F1D]/25",
+    badgeBg: "bg-white text-[#1F1F1D]",
+    inputBg: "bg-transparent border-[#1F1F1D]/25 text-[#1F1F1D]",
+  },
 };
 
 export default function InvitationRenderer({
@@ -153,10 +187,12 @@ export default function InvitationRenderer({
   };
 
   const theme = invitation.theme || "minimalis";
-  const palette = THEME_PALETTES[theme];
+  const palette = THEME_PALETTES[theme] || THEME_PALETTES.minimalis;
   const isIslami = theme === "islami";
   const isKlasik = theme === "klasik";
   const isMinimalis = theme === "minimalis";
+  const isRoyal3D = theme === "royal-3d-motion";
+  const isEditorialTypo = theme === "editorial-typo";
 
   const displayGuest = guestName.trim() || "Tamu Undangan";
   const groomInitial =
@@ -416,9 +452,79 @@ export default function InvitationRenderer({
       )}
 
       {/* =====================================================================
-          KHUSUS TEMA MINIMALIS: LUXURY EDITORIAL / MAJALAH PERNIKAHAN MAHAL
+          TEMA MODULAR: ROYAL 3D MOTION / EDITORIAL TYPOGRAPHY / MINIMALIS
       ===================================================================== */}
-      {isMinimalis ? (
+      {isRoyal3D ? (
+        <Royal3DMotionView
+          invitation={invitation}
+          displayGuest={displayGuest}
+          forceMobileLayout={forceMobileLayout}
+          isOpened={isOpened}
+          onOpenInvitation={handleOpenInvitation}
+          isPlaying={isPlaying}
+          onToggleMusic={toggleMusic}
+          countdown={countdown}
+          validGallery={validGallery}
+          showGallery={showGallery}
+          onOpenLightbox={(idx) => setLightboxIdx(idx)}
+          copiedAccountId={copiedAccountId}
+          onCopyAccount={handleCopyAccount}
+          rsvps={rsvps}
+          hadirCount={hadirCount}
+          tidakHadirCount={tidakHadirCount}
+          rsvpName={rsvpName}
+          setRsvpName={setRsvpName}
+          rsvpAttendance={rsvpAttendance}
+          setRsvpAttendance={setRsvpAttendance}
+          rsvpPax={rsvpPax}
+          setRsvpPax={setRsvpPax}
+          rsvpText={rsvpText}
+          setRsvpText={setRsvpText}
+          submittingRsvp={submittingRsvp}
+          onSubmitRsvp={handleRsvpSubmit}
+          onScrollToSection={scrollToSection}
+          showLoveStory={showLoveStory}
+          showPhysicalGift={showPhysicalGift}
+          showGiftSection={showGiftSection}
+          addressCopied={copiedAccountId === PHYSICAL_GIFT_COPY_ID}
+          onCopyAddress={handleCopyAddress}
+        />
+      ) : isEditorialTypo ? (
+        <EditorialTypoView
+          invitation={invitation}
+          displayGuest={displayGuest}
+          forceMobileLayout={forceMobileLayout}
+          isOpened={isOpened}
+          onOpenInvitation={handleOpenInvitation}
+          isPlaying={isPlaying}
+          onToggleMusic={toggleMusic}
+          countdown={countdown}
+          validGallery={validGallery}
+          showGallery={showGallery}
+          onOpenLightbox={(idx) => setLightboxIdx(idx)}
+          copiedAccountId={copiedAccountId}
+          onCopyAccount={handleCopyAccount}
+          rsvps={rsvps}
+          hadirCount={hadirCount}
+          tidakHadirCount={tidakHadirCount}
+          rsvpName={rsvpName}
+          setRsvpName={setRsvpName}
+          rsvpAttendance={rsvpAttendance}
+          setRsvpAttendance={setRsvpAttendance}
+          rsvpPax={rsvpPax}
+          setRsvpPax={setRsvpPax}
+          rsvpText={rsvpText}
+          setRsvpText={setRsvpText}
+          submittingRsvp={submittingRsvp}
+          onSubmitRsvp={handleRsvpSubmit}
+          onScrollToSection={scrollToSection}
+          showLoveStory={showLoveStory}
+          showPhysicalGift={showPhysicalGift}
+          showGiftSection={showGiftSection}
+          addressCopied={copiedAccountId === PHYSICAL_GIFT_COPY_ID}
+          onCopyAddress={handleCopyAddress}
+        />
+      ) : isMinimalis ? (
         <MinimalisEditorialView
           invitation={invitation}
           displayGuest={displayGuest}

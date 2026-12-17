@@ -259,10 +259,16 @@ function EditorDashboardContent() {
       if (!mounted) return;
       setSavedList(all);
 
-      // Jika masuk lewat tombol "Pakai Tema Ini" (?theme=minimalis|klasik|islami)
+      // Jika masuk lewat tombol "Pakai Tema Ini" (?theme=...)
       if (
         themeQuery &&
-        ["minimalis", "klasik", "islami"].includes(themeQuery)
+        [
+          "minimalis",
+          "klasik",
+          "islami",
+          "royal-3d-motion",
+          "editorial-typo",
+        ].includes(themeQuery)
       ) {
         const blank = createBlankInvitation(themeQuery);
         setFormData(blank);
@@ -515,7 +521,11 @@ function EditorDashboardContent() {
   const currentCleanSlug = sanitizeSlug(formData.slug) || "undangan-kami";
 
   const themeDisplayName =
-    formData.theme === "klasik"
+    formData.theme === "royal-3d-motion"
+      ? "Royal 3D Motion"
+      : formData.theme === "editorial-typo"
+      ? "Editorial Typography"
+      : formData.theme === "klasik"
       ? "Klasik Adat / Jawa"
       : formData.theme === "islami"
       ? "Islami Modern (Tanpa Foto)"
@@ -774,26 +784,43 @@ function EditorDashboardContent() {
                   </span>
                 </div>
 
-                <div className="grid sm:grid-cols-3 gap-3.5">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                   {(
                     [
+                      {
+                        id: "royal-3d-motion",
+                        title: "Royal 3D Motion",
+                        desc: "Gerbang ganda 3D perspektif, segel bulat emas, parallax & partikel cahaya",
+                        colors: ["#171614", "#C29542", "#FAF7F0"],
+                        badge: "BARU • TREN",
+                      },
+                      {
+                        id: "editorial-typo",
+                        title: "Editorial Typography",
+                        desc: "Majalah modern tipografi kinetik, grid 1px & marquee (mewah dengan/tanpa foto)",
+                        colors: ["#FAF7F0", "#C29542", "#1F1F1D"],
+                        badge: "BARU • TREN",
+                      },
                       {
                         id: "minimalis",
                         title: "Minimalis Elegan",
                         desc: "Luxury Editorial (Kinfolk/Vogue), Warm Ivory & hairline tipis",
                         colors: ["#F7F4EF", "#D6CFC4", "#1E1C1A"],
+                        badge: undefined,
                       },
                       {
                         id: "klasik",
                         title: "Klasik Adat / Jawa",
                         desc: "Cokelat tua keraton, krem & bingkai ukir emas",
                         colors: ["#24160E", "#C9A24D", "#F6EDD9"],
+                        badge: undefined,
                       },
                       {
                         id: "islami",
                         title: "Islami Modern",
                         desc: "Hijau zamrud & putih, inisial tanpa foto wajah",
                         colors: ["#0E4D34", "#EAD092", "#FFFFFF"],
+                        badge: undefined,
                       },
                     ] as const
                   ).map((item) => {
@@ -807,11 +834,11 @@ function EditorDashboardContent() {
                         }
                         className={`text-left rounded-2xl p-4 border-2 transition relative ${
                           selected
-                            ? "border-[#243B31] bg-emerald-50/40 shadow-sm"
-                            : "border-stone-200 hover:border-stone-300 bg-white"
+                            ? "border-[#1F1F1D] bg-[#FAF7F0] shadow-sm"
+                            : "border-stone-200 hover:border-[#C29542]/60 bg-white"
                         }`}
                       >
-                        <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center justify-between gap-2 mb-3">
                           <div className="flex items-center gap-1.5">
                             {item.colors.map((c) => (
                               <span
@@ -821,11 +848,18 @@ function EditorDashboardContent() {
                               />
                             ))}
                           </div>
-                          {selected && (
-                            <span className="w-5 h-5 rounded-full bg-[#243B31] text-white flex items-center justify-center">
-                              <Check className="w-3 h-3" />
-                            </span>
-                          )}
+                          <div className="flex items-center gap-1.5">
+                            {item.badge && (
+                              <span className="px-2 py-0.5 rounded-full bg-gradient-to-r from-[#C29542] to-[#DEC07A] text-[#181715] text-[9px] font-extrabold uppercase tracking-wider">
+                                {item.badge}
+                              </span>
+                            )}
+                            {selected && (
+                              <span className="w-5 h-5 rounded-full bg-[#1F1F1D] text-[#FAF7F0] flex items-center justify-center">
+                                <Check className="w-3 h-3" />
+                              </span>
+                            )}
+                          </div>
                         </div>
                         <p className="font-serif text-lg font-bold text-stone-900">
                           {item.title}

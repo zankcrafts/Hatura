@@ -10,7 +10,12 @@ import { compressImageInBrowser } from "./imageCompression";
  * bawaan saat env belum dikonfigurasi.
  */
 
-export type ThemeType = "minimalis" | "klasik" | "islami";
+export type ThemeType =
+  | "minimalis"
+  | "klasik"
+  | "islami"
+  | "royal-3d-motion"
+  | "editorial-typo";
 
 export interface PersonProfile {
   nickname: string;
@@ -371,6 +376,132 @@ const BASE_DEMO_INVITATIONS: BaseInvitation[] = [
     ],
     updatedAt: "2026-12-17T08:00:00.000Z",
   },
+  {
+    slug: "raka-nadia",
+    theme: "royal-3d-motion",
+    coverPhotoUrl:
+      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80",
+    quoteText:
+      "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.",
+    quoteSource: "QS. Ar-Rum: 21",
+    groom: {
+      nickname: "Raka",
+      fullName: "Raka Mahendra Putra, S.T., M.B.A.",
+      parents: "Putra Pertama dari Bapak Ir. Darmawan Putra & Ibu Hj. Sofia Maharani",
+      instagram: "@rakamahendra",
+      photoUrl:
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+    },
+    bride: {
+      nickname: "Nadia",
+      fullName: "Nadia Kusumawardhani, S.Ars.",
+      parents: "Putri Kedua dari Bapak H. Prasetyo Wibowo & Ibu Laksmi Kartika",
+      instagram: "@nadiakusuma",
+      photoUrl:
+        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+    },
+    akad: {
+      title: "Akad Nikah",
+      date: "2027-06-19",
+      time: "08.00 - 10.00 WIB",
+      venue: "The Langham Conservatory Hall",
+      address: "District 8, SCBD Lot 28, Kebayoran Baru, Jakarta Selatan",
+      mapsUrl: "https://maps.google.com/?q=The+Langham+Jakarta",
+    },
+    resepsi: {
+      title: "Royal Reception",
+      date: "2027-06-19",
+      time: "18.30 - 21.30 WIB",
+      venue: "The Grand Ballroom — The Langham Jakarta",
+      address: "District 8, SCBD Lot 28, Kebayoran Baru, Jakarta Selatan",
+      mapsUrl: "https://maps.google.com/?q=The+Langham+Jakarta",
+    },
+    gallery: [
+      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80",
+    ],
+    musicTrack: "preset:piano-romantis",
+    bankAccounts: [
+      {
+        id: "acc-raka-1",
+        bankName: "Bank BCA",
+        accountNumber: "8290441920",
+        accountHolder: "Raka Mahendra Putra",
+      },
+      {
+        id: "acc-raka-2",
+        bankName: "Bank Mandiri",
+        accountNumber: "1270091827364",
+        accountHolder: "Nadia Kusumawardhani",
+      },
+    ],
+    updatedAt: "2026-12-17T08:00:00.000Z",
+  },
+  {
+    slug: "dimas-clara",
+    theme: "editorial-typo",
+    coverPhotoUrl:
+      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80",
+    quoteText:
+      "Dua jiwa dalam satu ketulusan, melangkah bersama merawat rumah yang teduh. Semoga kasih sayang, penghormatan, dan ketenteraman senantiasa menyertai setiap musim perjalanan kami.",
+    quoteSource: "Ikatan Suci • Dimas & Clara",
+    groom: {
+      nickname: "Dimas",
+      fullName: "Dimas Aditya Prakoso, M.B.A.",
+      parents: "Putra Bungsu dari Bapak Drs. Hendro Prakoso & Ibu Ratih Wulandari",
+      instagram: "@dimas.prakoso",
+      photoUrl:
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
+    },
+    bride: {
+      nickname: "Clara",
+      fullName: "Clara Nathania Rahardjo, B.Des.",
+      parents: "Putri Pertama dari Bapak Ir. Surya Rahardjo & Ibu Melisa Wijaya",
+      instagram: "@claranathania",
+      photoUrl:
+        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
+    },
+    akad: {
+      title: "Akad Nikah",
+      date: "2027-08-21",
+      time: "09.00 - 10.30 WIB",
+      venue: "rumaruma Architectural Pavilion",
+      address: "Jl. Benda No. 20, Kemang, Cilandak Timur, Jakarta Selatan",
+      mapsUrl: "https://maps.google.com/?q=Kemang+Jakarta+Selatan",
+    },
+    resepsi: {
+      title: "Intimate Evening Reception",
+      date: "2027-08-21",
+      time: "17.30 - 20.30 WIB",
+      venue: "Dia.Lo.Gue Artspace Courtyard",
+      address: "Jl. Kemang Selatan Raya No. 99A, Bangka, Jakarta Selatan",
+      mapsUrl: "https://maps.google.com/?q=Dialogue+Artspace+Kemang",
+    },
+    gallery: [
+      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=900&q=80",
+    ],
+    musicTrack: "preset:piano-romantis",
+    bankAccounts: [
+      {
+        id: "acc-dimas-1",
+        bankName: "Bank BCA",
+        accountNumber: "5410992831",
+        accountHolder: "Dimas Aditya Prakoso",
+      },
+      {
+        id: "acc-dimas-2",
+        bankName: "Bank Mandiri",
+        accountNumber: "1020088172635",
+        accountHolder: "Clara Nathania Rahardjo",
+      },
+    ],
+    updatedAt: "2026-12-17T08:00:00.000Z",
+  },
 ];
 
 const DEMO_PRO_EXTRAS: Record<string, Pick<InvitationData, ProFields>> = {
@@ -467,6 +598,72 @@ const DEMO_PRO_EXTRAS: Record<string, Pick<InvitationData, ProFields>> = {
     ],
     physicalGift: createDefaultPhysicalGift(),
   },
+  "raka-nadia": {
+    loveStoryEnabled: true,
+    loveStory: [
+      {
+        id: "story-raka-1",
+        title: "Pertemuan Pertama",
+        date: "November 2021",
+        description:
+          "Dipertemukan dalam proyek desain interior di SCBD Jakarta. Diskusi kerja perlahan tumbuh menjadi percakapan hangat setiap sore.",
+      },
+      {
+        id: "story-raka-2",
+        title: "Pertunangan Resmi",
+        date: "September 2026",
+        description:
+          "Kedua keluarga bersatu dalam acara lamaran penuh haru, mengukuhkan langkah kami menuju ikatan pernikahan.",
+      },
+      {
+        id: "story-raka-3",
+        title: "Janji Suci",
+        date: "19 Juni 2027",
+        description:
+          "Dengan penuh rasa syukur dan doa kedua orang tua, kami menyambut babak baru sebagai suami istri.",
+      },
+    ],
+    physicalGift: {
+      enabled: true,
+      recipientName: "Nadia Kusumawardhani",
+      phone: "081388990011",
+      address:
+        "Jl. Senopati Dalam No. 14, Kebayoran Baru, Jakarta Selatan 12190",
+    },
+  },
+  "dimas-clara": {
+    loveStoryEnabled: true,
+    loveStory: [
+      {
+        id: "story-dimas-1",
+        title: "Bab I — Galeri Kemang",
+        date: "April 2022",
+        description:
+          "Sepasang orang asing yang kebetulan berdiri di depan karya instalasi yang sama, lalu berbagi cerita tentang kopi dan buku desain.",
+      },
+      {
+        id: "story-dimas-2",
+        title: "Bab II — Restu Keluarga",
+        date: "Desember 2026",
+        description:
+          "Dalam jamuan makan malam hangat bersama kedua orang tua, niat baik diutarakan dan disambut penuh kebahagiaan.",
+      },
+      {
+        id: "story-dimas-3",
+        title: "Bab III — Hari Bahagia",
+        date: "21 Agustus 2027",
+        description:
+          "Sebuah perayaan intim untuk mengikat janji seumur hidup di hadapan keluarga dan sahabat terdekat.",
+      },
+    ],
+    physicalGift: {
+      enabled: true,
+      recipientName: "Clara Nathania Rahardjo",
+      phone: "081277665544",
+      address:
+        "Jl. Cipete Raya No. 31B, Cilandak, Jakarta Selatan 12410",
+    },
+  },
 };
 
 /**
@@ -552,6 +749,46 @@ const DEMO_RSVPS: RsvpMessage[] = [
       "Selamat ya Andi & Siti! Masih menyesuaikan jadwal, semoga bisa hadir. Bahagia selalu!",
     createdAt: "2026-12-16T21:40:00.000Z",
   },
+  {
+    id: "rsvp-demo-8",
+    invitationSlug: "raka-nadia",
+    guestName: "Arif Wicaksono & Istri",
+    attendance: "hadir",
+    pax: 2,
+    message:
+      "Selamat berbahagia Raka & Nadia! Undangannya mewah banget, insyaAllah kami hadir di The Langham. Lancar sampai hari H!",
+    createdAt: "2026-12-16T18:20:00.000Z",
+  },
+  {
+    id: "rsvp-demo-9",
+    invitationSlug: "raka-nadia",
+    guestName: "Salsa Maharani",
+    attendance: "hadir",
+    pax: 1,
+    message:
+      "MasyaAllah akhirnya berlabuh juga pasangan arsitek favorit! Semoga sakinah mawaddah warahmah selalu.",
+    createdAt: "2026-12-16T20:50:00.000Z",
+  },
+  {
+    id: "rsvp-demo-10",
+    invitationSlug: "dimas-clara",
+    guestName: "Kevin & Michelle",
+    attendance: "hadir",
+    pax: 2,
+    message:
+      "Warmest congratulations Dimas & Clara! Desain undangannya clean dan artsy sekali, see you at Kemang!",
+    createdAt: "2026-12-16T17:15:00.000Z",
+  },
+  {
+    id: "rsvp-demo-11",
+    invitationSlug: "dimas-clara",
+    guestName: "Rania Putri",
+    attendance: "hadir",
+    pax: 1,
+    message:
+      "Selamat menempuh hidup baru Clara & Dimas! Semoga selalu hangat, teduh, dan saling melengkapi selamanya.",
+    createdAt: "2026-12-16T21:10:00.000Z",
+  },
 ];
 
 const isBrowser = () => typeof window !== "undefined";
@@ -622,7 +859,20 @@ function readStoredRsvps(): RsvpMessage[] {
       );
       return DEMO_RSVPS;
     }
-    return JSON.parse(raw) as RsvpMessage[];
+    const parsed = JSON.parse(raw) as RsvpMessage[];
+    const existingIds = new Set(parsed.map((item) => item.id));
+    let changed = false;
+    const merged = [...parsed];
+    for (const demoRsvp of DEMO_RSVPS) {
+      if (!existingIds.has(demoRsvp.id)) {
+        merged.push(demoRsvp);
+        changed = true;
+      }
+    }
+    if (changed) {
+      window.localStorage.setItem(STORAGE_KEYS.RSVPS, JSON.stringify(merged));
+    }
+    return merged;
   } catch {
     return DEMO_RSVPS;
   }
