@@ -42,6 +42,13 @@ export default function AdminPanelPage() {
   const [authError, setAuthError] = useState("");
 
   const [supabaseConfigured, setSupabaseConfigured] = useState(true);
+  const [envDiagnostics, setEnvDiagnostics] = useState<{
+    hasUrl: boolean;
+    hasAnonKey: boolean;
+    urlIsPlaceholder: boolean;
+    keyIsPlaceholder: boolean;
+  } | null>(null);
+  const [apiError, setApiError] = useState("");
   const [invitations, setInvitations] = useState<AdminInvitationRow[]>([]);
   const [loadingList, setLoadingList] = useState(false);
   const [actionId, setActionId] = useState<string | null>(null);
@@ -49,6 +56,7 @@ export default function AdminPanelPage() {
 
   const fetchInvitations = useCallback(async () => {
     setLoadingList(true);
+    setApiError("");
     try {
       const res = await fetch("/api/admin/invitations", { cache: "no-store" });
       if (res.status === 401) {
@@ -56,8 +64,15 @@ export default function AdminPanelPage() {
         return;
       }
       const json = await res.json();
+      if (!res.ok) {
+        setApiError(json.error || "Gagal mengambil data dari Supabase.");
+        return;
+      }
       setSupabaseConfigured(Boolean(json.configured));
+      setEnvDiagnostics(json.diagnostics || null);
       setInvitations(Array.isArray(json.invitations) ? json.invitations : []);
+    } catch {
+      setApiError("Gagal terhubung ke server admin.");
     } finally {
       setLoadingList(false);
     }
@@ -294,6 +309,16 @@ export default function AdminPanelPage() {
       </header>
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+        {apiError && (
+          <div className="rounded-2xl border border-rose-300 bg-rose-50 p-4 text-xs text-rose-900 flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-rose-700 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-bold">Error Database Supabase</p>
+              <p className="mt-0.5">{apiError}</p>
+            </div>
+          </div>
+        )}
+
         {!supabaseConfigured && (
           <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950 flex items-start gap-3">
             <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
@@ -302,9 +327,16 @@ export default function AdminPanelPage() {
               <p className="mt-0.5 leading-relaxed">
                 Isi <code className="bg-amber-100 px-1 rounded">NEXT_PUBLIC_SUPABASE_URL</code> dan{" "}
                 <code className="bg-amber-100 px-1 rounded">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> di{" "}
-                <code className="bg-amber-100 px-1 rounded">.env.local</code> lalu jalankan{" "}
-                <code className="bg-amber-100 px-1 rounded">supabase/schema.sql</code> untuk mengelola undangan dari database.
+                <code className="bg-amber-100 px-1 rounded">.env.local</code> (atau Environment Variables Vercel + Redeploy) lalu jalankan{" "}
+                <code className="bg-amber-100 px-1 rounded">supabase/schema.sql</code>.
               </p>
+              {envDiagnostics && (
+                <p className="mt-2 font-mono text-[11px] bg-amber-100/80 px-2.5 py-1.5 rounded-lg inline-block">
+                  Status Server: URL={envDiagnostics.hasUrl ? "OK" : "KOSONG"} | ANON_KEY={envDiagnostics.hasAnonKey ? "OK" : "KOSONG"}
+                  {envDiagnostics.urlIsPlaceholder ? " (URL masih placeholder)" : ""}
+                  {envDiagnostics.keyIsPlaceholder ? " (KEY masih placeholder)" : ""}
+                </p>
+              )}
             </div>
           </div>
         )}

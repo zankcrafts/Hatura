@@ -9,8 +9,24 @@ export async function GET() {
   }
 
   if (!isSupabaseConfigured()) {
+    const rawUrl = (
+      process.env.NEXT_PUBLIC_SUPABASE_URL ||
+      process.env["NEXT_PUBLIC_SUPABASE_URL"] ||
+      ""
+    ).trim();
+    const rawKey = (
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      process.env["NEXT_PUBLIC_SUPABASE_ANON_KEY"] ||
+      ""
+    ).trim();
     return NextResponse.json({
       configured: false,
+      diagnostics: {
+        hasUrl: Boolean(rawUrl),
+        hasAnonKey: Boolean(rawKey),
+        urlIsPlaceholder: rawUrl.includes("your-project-id"),
+        keyIsPlaceholder: rawKey.includes("your-supabase-anon-key"),
+      },
       invitations: [],
     });
   }
