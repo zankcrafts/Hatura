@@ -48,7 +48,11 @@ BEFORE UPDATE ON public.invitations
 FOR EACH ROW
 EXECUTE FUNCTION public.set_updated_at();
 
--- 4. Row Level Security (RLS) MVP Policies
+-- 4. Row Level Security (RLS) & Grants MVP Policies
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.invitations TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.rsvps TO anon, authenticated;
+
 ALTER TABLE public.invitations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.rsvps ENABLE ROW LEVEL SECURITY;
 

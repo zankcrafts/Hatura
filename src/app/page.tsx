@@ -182,7 +182,7 @@ const HOW_IT_WORKS = [
 ];
 
 const ALL_IN_FEATURES = [
-  "Akses semua pilihan tema (Pernikahan, Khitanan, Aqiqah, Ulang Tahun)",
+  "Akses semua tema pernikahan (Minimalis, Klasik Jawa, & Islami)",
   "Custom nama tamu tanpa batas (Unlimited) + Generator Link WA",
   "Amplop digital (Rekening Bank / E-Wallet) & tombol salin nomor",
   "RSVP konfirmasi kehadiran & buku ucapan/doa tamu",
